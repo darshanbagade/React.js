@@ -35,9 +35,7 @@ createRoot(document.getElementById('root')).render(
 
 
   // MyApp()
-
-  // anotherElement
-
+  // anotherElement  // will render
   // reactElement //-->will not render, because React has different variables in its syntax 
 
   anotherElementByReact

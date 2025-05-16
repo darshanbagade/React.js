@@ -1,37 +1,36 @@
-function customRender( reactElement , mainContainer){
+//defining own rendering function
+const customRender = function (reactElement, mainContainer){
     /*
-    const domElement = document.createElement(reactElement.type);
-    domElement.innerHTML = reactElement.childern
-    domElement.setAttribute('href',reactElement.props.href)
-    domElement.setAttribute('target' ,reactElement.props.target )
-
-    mainContainer.appendChild(domElement)
+    const element = document.createElement(reactElement.type)
+    element.innerHTML = reactElement.children;
+    element.setAttribute('href', reactElement.props.href)
+    element.setAttribute('target', reactElement.props.target)
+    mainContainer.appendChild(element);
     */
-
-
-
-    const domElement = document.createElement(reactElement.type)
-    domElement.innerHTML = "Click to Google"
-
+    
+    const element = document.createElement(reactElement.type)
+    element.innerHTML = "Click to Github"
     for(prop in reactElement.props){
         if(prop === 'children' ) continue
 
-        domElement.setAttribute(prop,reactElement.props[prop])
+        element.setAttribute(prop,reactElement.props[prop])
     }
-
-    mainContainer.appendChild(domElement)
+    mainContainer.appendChild(element);
+    
 }
 
+// defining own react element 
 const reactElement = {
     type : 'a',
-    props : {
-        href : 'https://google.com',
-        target : '_blank'
+    props :{
+        href : "https://github.com/darshanbagade",
+        target : "_blank"
     },
-    childern : "Click to google"
+    children : "Visit My Github"
 }
 
+//accessing the root from index.html
 const mainContainer = document.getElementById('root');
 
-customRender(reactElement , mainContainer)
-
+//calling own rendering function
+customRender(reactElement, mainContainer)

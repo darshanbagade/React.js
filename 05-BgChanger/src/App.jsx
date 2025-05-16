@@ -1,76 +1,44 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
+// onClick -> onClick Always require the function not the result of the function
+//         -> We have to pass the function inside the onClick to pass and parameter in it
+
+
 function App() {
-  const [color, setColor] = useState("#212121")
+  const [color, setColor] = useState("#000")
   return (
     <>
     <div className="w-full h-screen duration-200"
       style={{ backgroundColor : color }}
-    ></div>
-
-      <div className=" fixed flex flex-wrap justify-center bottom-12 inset-x-0">
-        <div  className="  flex flex-wrap justify-center bottom-12 px-2 gap-4 bg-[#212121] py-2  rounded-lg" >
-              <button
-              onClick={() => setColor("red")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "red"}}
-              >
-              red
-              </button>
-              
-              <button
-              onClick={() => setColor("blue")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "blue"}}
-              >
-              blue
-              </button>
-
-              <button
-              onClick={() => setColor("teal")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "teal"}}
-              >
-              teal
-              </button>
-
-              <button
-              onClick={() => setColor("pink")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "pink"}}
-              >
-              pink
-              </button>
-
-              <button
-              onClick={() => setColor("grey")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "grey"}}
-              >
-              grey
-              </button>
-
-              <button
-              onClick={() => setColor("indigo")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "indigo"}}
-              >
-              indigo
-              </button>
-
-              <button
-              onClick={() => setColor("olive")}
-              className="px-4 rounded-lg rounded"
-              style={{backgroundColor : "olive"}}
-              >
-              olive
-              </button>
-        </div>
-  
-      </div>
+    >
+        <div className="flex fixed left-4 top-20 align-center justify-center text-red-400">
+            <div className="flex flex-col px-1 py-4 shadow-xl/30 shadow-white  rounded-lg gap-4 bg-blue-300">
+                <button className='text-white font-bold m-2 p-2  rounded-lg bg-black pointer border-white '
+                onClick={()=>setColor("black")}
+                >Black</button>
+                <button className='text-black font-bold m-2 p-2  rounded-lg bg-white pointer'
+                onClick={()=>setColor("White")}
+                >White</button>
+                <button className='text-white font-bold m-2 p-2  rounded-lg bg-red-500 pointer'
+                onClick={()=>setColor("red")}
+                >Red</button>
+                <button className='text-white font-bold m-2 p-2  rounded-lg bg-green-500 pointer'
+                onClick={()=>setColor("green")}
+                >Green</button>
+                <button className='text-white font-bold m-2 p-2  rounded-lg bg-purple-500 pointer'
+                onClick={()=>setColor("purple")}
+                >Purple</button>
+                <button className='text-black font-bold m-2 p-2  rounded-lg bg-yellow-300 pointer'
+                onClick={()=>setColor("yellow")}
+                >Yellow</button>
+                <button className='text-black font-bold m-2 p-2  rounded-lg bg-fuchsia-400 pointer'
+                onClick={()=>setColor("magenta")}
+                >Magenta</button>
+            </div>
+            
+        </div>        
+    </div>
       
     </>
   )

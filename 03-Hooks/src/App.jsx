@@ -7,7 +7,7 @@ function App() {
   
   // let counter = 15;
 
-  // if we want to change the same variable from multiple place ,
+  // if we want to change the same variable from multiple places ,
   // Hook : 'useState' helps to change for every place 
   //React helps to handle UI functionalities
 
@@ -15,8 +15,15 @@ function App() {
 
   const addValue =  () =>{
 
-    counter <  20 ? counter  = setCounter(counter + 1 ) : 
-    setCounter(counter)
+    // counter <  20 ? counter  = setCounter(counter + 1 ) : 
+    // setCounter(counter + 1)
+    // setCounter(counter + 1)
+    // setCounter(counter + 1)
+    setCounter(counter => counter+ 1)
+    setCounter(counter => counter+ 1)
+    setCounter(counter => counter+ 1)
+    setCounter(counter => counter+ 1)
+
     console.log("Clicked : ",counter)
   }
 

@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect, useRef } from 'react'
-import './App.css'
+
 
 function App() {
   let [length, setLength] = useState(6);
@@ -20,7 +20,7 @@ function App() {
       }
       
         for(let i = 0 ; i< length ; i++){
-          const charIndex = Math.floor(Math.random() * str.length + 1) 
+          const charIndex = Math.floor(Math.random() * str.length) 
           pass += str.charAt(charIndex);
         }
         setPassword(pass);
@@ -54,7 +54,7 @@ function App() {
         value={password}
         className='w-full outline-none py-1 px-8 bg-gray-200 rounded-l-lg text-black'
         placeholder='Password'
-        ref ={passwordRef}
+        ref ={passwordRef}   //Use to set the reference of the useRef()
         />
         <button
           className='px-5 py-1 outline-none bg-amber-500 rounded-r-md font-bold cursor-pointer hover:bg-amber-600 active:bg-amber-700'  

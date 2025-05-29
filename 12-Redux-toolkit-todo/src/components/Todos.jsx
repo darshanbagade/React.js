@@ -6,6 +6,9 @@ function Todos() {
     const todos = useSelector((state) => state.todos)
     const dispatch = useDispatch()
 
+    const edit = (todo)=>{
+          
+    }
     
 
   return (
@@ -20,7 +23,7 @@ function Todos() {
             <div className='text-white'>{todo.text}</div>
             <div className='flex'>
             <button
-             onClick={() => dispatch(removeTodo(todo.id))}
+             onClick={() => dispatch(edit(todo))}
               className="text-white h-8  bg-[#EAEFEF] border- py-1 px-4 focus:outline-none hover:bg-[#EAE4D5] rounded text-md"
             >
               ✏️

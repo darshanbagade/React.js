@@ -37,14 +37,13 @@ export class AuthService {
         }
     }
 
-    //get User account
-    async getUser(){
+    //getCurrentUser account
+    async getCurrentUser(){
         try{
             return await this.account.getSession()
         }catch(err){
             return err
         }
-        return null;
     }
 
     //LogOut user Account

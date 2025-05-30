@@ -125,10 +125,10 @@ export class Service{
         }
     }
 
-    //preview File
-    async getFilePreview(fileId){
+    //preview File -> it do not return any promise , hence we are not giving async
+    getFilePreview(fileId){
         try {
-            return await this.bucket(
+            return this.bucket(
                     conf.appwritebucketid,
                     fileId
                     // 0, // width (optional)

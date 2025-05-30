@@ -1,5 +1,5 @@
-import {createSlice} from '@reactjs/toolkit'
-import { useReducer } from 'react'
+import {createSlice} from '@reduxjs/toolkit'
+
 
 const initialState = {
     status : false,
@@ -17,7 +17,7 @@ const authSlice = createSlice({
             state.userData = action.payload
         },
 
-        logout:() =>{
+        logout:(state) =>{
             state.status = false,
             state.userData = null
         }
@@ -29,6 +29,6 @@ const authSlice = createSlice({
 //Assignment : maake store for post methods
 
 
-export const authReducer = authSlice.reducers;
+export const authReducer = authSlice.reducer;
 
 export const {login, logout} = authSlice.actions

@@ -4,4 +4,7 @@ import Container from './container/Container'
 import Logo from './Logo'
 import {Logout} from './Header/LogoutBtn'
 
-export {Header, Footer, Container, Logo ,Logout}
+import Input from './Input'
+import PostCard from './PostCard'
+import Select from './Select'
+export {Header, Footer, Container, Logo ,Logout, Input, PostCard, Select}

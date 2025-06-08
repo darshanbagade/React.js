@@ -1,0 +1,96 @@
+import React from 'react'
+import {Logo , Input , Button} from './index'
+import authServices from '../appwrite/auth'
+import { login as authLogin} from '../store/authSlice'
+import {Link, useState } from 'react'
+import {Link, Navigate, useNavigate} from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import {useForm} from 'react-hook-form' 
+
+function Login() {
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [register, handleSubmit]  = useForm();
+  const [error,setError ] = useState("")  
+
+  const login = async(data) =>{
+    setError("");
+    try {
+      const session =  await authServices.login(data)
+      if(session){
+
+        const userData = await authServices.getCurrentUser()
+        if(userData) dispatch.authLogin(userData);
+        navigate("/");
+      }
+    } catch (error) {
+      return (setError(error.message))
+    }
+  }
+
+  return (
+    <div
+    className='felx items-center justify-centerw-full'
+    >
+      <div className="mx-auto w-full max-w-lg bg-gray-100 rounded-xl p-10 border border-black/10" >
+        <div className="mb-2 flex justify-center">
+          <span className="inline-block w-full max-w-[100px]">
+            <Logo width='100%'/>
+          </span>  
+        </div>   
+
+        <h2 className="text-center text-2xl font-bold leading-tight ">Sign in to your account</h2>
+        <p className="mt-2 text-center text-base text-black/60">
+                    Don&apos;t have any account?&nbsp;
+                    <Link
+                        to="/signup"
+                        className="font-medium text-primary transition-all duration-200 hover:underline"
+                    >
+                        Sign Up
+                    </Link>
+        </p>
+        {error && 
+          <p className="text-red-600 mt-8 text-center">{error}</p>
+        }
+
+        <form onSubmit={handleSubmit(login)}>
+          <div>
+            <Input
+            label="Email:"
+            type= "text"
+            placeholder="Enter the email  :"
+            {
+              ...register("email",
+                {
+                  required : true,
+                  validate : {
+                    matchPattern: (value) => /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/.text(value) || "Email address must be vail address"
+                  }
+
+                }
+              )
+            }
+            />
+
+            <Input
+            label="password"
+            type = "password"
+            placeholder = "Enter your password"
+            {...register("password", { required : true })}
+            />
+
+            <Button
+            type="submit"
+            className="w-full"
+            >Sign in</Button>
+            
+          </div>
+        </form>
+      </div>
+       
+    </div>
+  )
+}
+
+export default Login

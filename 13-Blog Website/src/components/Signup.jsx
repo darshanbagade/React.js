@@ -3,11 +3,11 @@ import authServices from '../appwrite/auth';
 import {login as authLogin} from '../store/authSlice';
 import {Input, Button, Logo} from './index'
 import { useForm } from 'react-hook-form';
-import { Link , useNavigate} from 'react'
 import { useDispatch } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Signup(){
-
+    
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const [register, handleSubmit] = useForm();

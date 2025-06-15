@@ -3,16 +3,17 @@ import conf from '../conf/conf.js'
 export class Service{
     client = new Client();
     databases;
-    buckeet;
+    bucket;
 
 
     //when object will create ,itwill automatically called and setup connection with the appwrite
     constructor() {
         this.client
-        .getEndpoint(conf.appwriteurl)
+        .setEndpoint(conf.appwriteurl)
         .setProject(conf.appwriteprojectid)
-        this.databases = new Databases(client)
-        this.bucket = new Storage(client)
+        this.databases = new Databases(this.client)
+        this.bucket = new Storage(this.client)
+        console.log(this.client)
     }
 
     //creating new post

@@ -6,8 +6,8 @@ import store from './store/store.js'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Protected from './components/AuthLayout.jsx';//AuthLayout
 import {
-    Addpost,
-    Allposts, 
+    AddPost,
+    AllPosts, 
     EditPost,
     Home,
     Login,

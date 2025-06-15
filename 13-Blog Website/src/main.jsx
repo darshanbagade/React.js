@@ -18,19 +18,14 @@ const router = createBrowserRouter([
   {
     path:'/',
     element : <App/>,
-    chlidren:[
+    children:[
       {
         path : '/',
         element : <Home/>
       },
       {
         path : '/login',
-        element : (
-          //AuthLayout
-          <Protected authentication={false}>
-            <Login/>
-          </Protected>
-        )
+        element : <Login/>
       },
       {
         path : '/signup',
@@ -63,7 +58,7 @@ const router = createBrowserRouter([
         path : '/edit-post/:slug',
         element : (
           //AuthLayout
-          <Protected authentication={ture}>
+          <Protected authentication={true}>
             
             <EditPost/>
           </Protected>

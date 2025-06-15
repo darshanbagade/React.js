@@ -21,7 +21,7 @@ function Login() {
       if(session){
 
         const userData = await authServices.getCurrentUser()
-        if(userData) dispatch.authLogin(userData);
+        if(userData) dispatch(authLogin(userData));
         navigate("/");
       }
     } catch (error) {

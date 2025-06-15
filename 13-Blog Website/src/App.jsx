@@ -4,6 +4,7 @@ import authServices from './appwrite/auth';
 import {useDispatch} from 'react-redux';
 import {login, logout} from './store/authSlice.js'
 import {Header, Footer} from './components/index.js'
+import { Outlet } from 'react-router-dom';
 
 
 function App() {
@@ -44,7 +45,7 @@ function App() {
       <div className="w-full block">
         <Header/>
         <main>
-          {/* <Outlet/> */}
+          <Outlet/>
         </main>
         <Footer/>
       </div>

@@ -1,4 +1,4 @@
-import {Client, Databases , Storage, ID } from 'appwrite';
+import {Client, Databases , Storage, ID,Query } from 'appwrite';
 import conf from '../conf/conf.js'
 export class Service{
     client = new Client();
@@ -13,7 +13,7 @@ export class Service{
         .setProject(conf.appwriteprojectid)
         this.databases = new Databases(this.client)
         this.bucket = new Storage(this.client)
-        console.log(this.client)
+        // console.log(this.client)
     }
 
     //creating new post
@@ -87,11 +87,11 @@ export class Service{
     //Queries -> queries are use to apply some conditions while usung the appwrite methods
     //here we will get only those posts which have status as active
     //while applying the queries keys(status) must be present in indexes of appwrite
-    async getPosts(queries = [Query.equal('status','active')]){
+    async getPosts(queries = [Query.equal("status","active")]){
         try {
-            return await this.databases.getlistDocument(
+            return await this.databases.listDocuments(
                 conf.appwritedatabaseid,
-                appwritecollectionid,
+                conf.appwritecollectionid,
                 queries
                 //here we can also pass multiple parameters like limit on posts, etc
             )            

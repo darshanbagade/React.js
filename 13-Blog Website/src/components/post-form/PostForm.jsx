@@ -1,13 +1,15 @@
-import React, { useCallback } from 'react'
+import React, { useCallback,useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { Button, Input, Select} from '../index'
-import { appwriteService } from '../../appwrite/config'
+import appwriteService from '../../appwrite/config'
 import { useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import authServices from '../../appwrite/auth'
 
 function PostForm({post}) {
     
+  const inputRef = useRef();
+
   const {register, handleSubmit, watch, setValue, control, getValues} = useForm({
         defaultValues : {
             title : post?.title || '',
@@ -98,12 +100,14 @@ function PostForm({post}) {
                     label="Title :"
                     placeholder="Title"
                     className="mb-4"
+                    ref={inputRef}
                     {...register("title", { required: true })}
                 />
                 <Input
                     label="Slug :"
                     placeholder="Slug"
                     className="mb-4"
+                    ref={inputRef}
                     {...register("slug", { required: true })}
                     onInput={(e) => {
                         setValue("slug", slugTransform(e.currentTarget.value), { shouldValidate: true });
@@ -118,6 +122,7 @@ function PostForm({post}) {
                     className="mb-4"
                     accept="image/png, image/jpg, image/jpeg, image/gif"
                     {...register("image", { required: !post })}
+                    ref={inputRef}
                 />
                 {post && (
                     <div className="w-full mb-4">
@@ -133,6 +138,7 @@ function PostForm({post}) {
                     label="Status"
                     className="mb-4"
                     {...register("status", { required: true })}
+                    ref={inputRef}
                 />
                 <Button type="submit" bgColor={post ? "bg-green-500" : undefined} className="w-full">
                     {post ? "Update" : "Submit"}

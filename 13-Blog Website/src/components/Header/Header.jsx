@@ -1,9 +1,8 @@
 import React from 'react'
-import {Container, Logo,  Logout } from '../index'
+import {Container, Logo, LogoutBtn } from '../index'
 import {Link} from 'react-router-dom'
-import {useNavigation } from 'react-router-dom'
+import {useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import LogoutBtn from './LogoutBtn'
 function Header() {
 
 
@@ -11,11 +10,12 @@ function Header() {
   const authStatus = useSelector(
     (state) => state.auth.status
   )
+  // console.log(authStatus)
 
-  const navigate = useNavigation();
+  const navigate = useNavigate();
 
   //Stroe all the Navbar Button into array  and then loop on the array
-  navItems = [
+  const navItems = [
     {
       name: 'Home',
       slug : '/',
@@ -56,16 +56,16 @@ function Header() {
               {navItems.map((item) =>
               //it will insert the items which are active 
                 item.active ? (
-                  <li key={item.key} >
+                  <li key={item.name} >
                     <button
                      onClick={()=>navigate(item.slug)}
                      className='inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full'
-                    >item.name</button>
+                    >{item.name}</button>
                   </li>
                 ) : null
               )}
 
-              //Show Logout Button only when authStatus is active(when user is loggedin)
+              {/* //Show Logout Button only when authStatus is active(when user is loggedin) */}
               {
                 (authStatus && (
                   <li>

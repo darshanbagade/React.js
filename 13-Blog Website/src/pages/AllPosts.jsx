@@ -2,7 +2,7 @@ import React,{useState, useEffect} from 'react'
 import appwriteService from '../appwrite/config'
 import { Container, PostCard } from '../components/index'
 
-function Allposts() {
+function AllPosts() {
 
     const [posts, setPosts] = useState([]);
     useEffect(() => {
@@ -32,4 +32,4 @@ function Allposts() {
   )
 }
 
-export default Allposts
+export default AllPosts

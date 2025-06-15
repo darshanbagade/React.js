@@ -11,13 +11,15 @@ function Login() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [register, handleSubmit]  = useForm();
+  const {register, handleSubmit}  = useForm();
   const [error,setError ] = useState("")  
 
   const login = async(data) =>{
     setError("");
     try {
       const session =  await authServices.login(data)
+      console.log(session);
+      
       if(session){
 
         const userData = await authServices.getCurrentUser()
@@ -40,7 +42,7 @@ function Login() {
           </span>  
         </div>   
 
-        <h2 className="text-center text-2xl font-bold leading-tight ">Sign in to your account</h2>
+        <h2 className="text-center text-2xl font-bold leading-tight ">Log in to your account</h2>
         <p className="mt-2 text-center text-base text-black/60">
                     Don&apos;t have any account?&nbsp;
                     <Link
@@ -65,7 +67,7 @@ function Login() {
                 {
                   required : true,
                   validate : {
-                    matchPattern: (value) => /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/.text(value) || "Email address must be vail address"
+                    matchPattern: (value) => /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/.test(value) || "Email address must be valid address"
                   }
 
                 }
@@ -83,7 +85,7 @@ function Login() {
             <Button
             type="submit"
             className="w-full"
-            >Sign in</Button>
+            >Log in</Button>
             
           </div>
         </form>

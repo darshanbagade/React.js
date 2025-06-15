@@ -26,7 +26,7 @@ const authSlice = createSlice({
     }
 })
 
-//Assignment : maake store for post methods
+//Assignment : make store for post methods
 
 
 export const authReducer = authSlice.reducer;

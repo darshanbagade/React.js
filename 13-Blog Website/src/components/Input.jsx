@@ -15,7 +15,7 @@ const Input = React.forwardRef(
         const id = useId();
         return (
             <div>
-                // add label only when it is passed as an argument
+                {/* // add label only when it is passed as an argument */}
                 { label && 
                     <label
                     className="inline-block mb-1 pl-1"
@@ -29,7 +29,7 @@ const Input = React.forwardRef(
                      className={`px-3 py-2 rounded-lg bg-white text-black outline-none focus:bg-gray-50 duration-200 border border-gray-200 w-full ${className}`}
                      id={id}
 
-                     // parent component will send the ref to child component's DOM element
+                    //  parent component will send the ref to child component's DOM element
                      ref={ref}
 
                      {...props}

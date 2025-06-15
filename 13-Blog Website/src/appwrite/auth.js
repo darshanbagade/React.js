@@ -49,7 +49,7 @@ export class AuthService {
     //LogOut user Account
     async logout(){
         try{
-            return this.account.deleteSessions()
+            return await this.account.deleteSessions()
             //deleteSessions will logout from all devices
         }catch(err){
             return err

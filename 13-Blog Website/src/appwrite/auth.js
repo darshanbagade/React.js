@@ -4,7 +4,7 @@ export class AuthService {
     client = new Client();
     account;
 
-    Constructor(){
+    constructor(){
         this.client
         .setEndpoint(conf.appwriteurl)
         .setProject(conf.appwriteprojectid)
@@ -18,7 +18,7 @@ export class AuthService {
             const userAccount = await this.account.create( ID.unique(), email, password, name)
             if(userAccount){
                 //call login Method -> direct signUp after creating the account
-                this.login(email, password)
+                return this.login(email, password)
             }else{
                 return userAccount;
             }
